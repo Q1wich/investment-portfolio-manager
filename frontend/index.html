@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investment Portfolio Manager</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <main class="container">
+        <header class="page-header">
+            <h1>Investment Portfolio Manager</h1>
+            <p>Веб-застосунок для обліку, аналізу та формування звітів інвестиційного портфеля.</p>
+        </header>
+
+        <section class="card">
+            <h2>Додати або редагувати актив</h2>
+
+            <form id="investment-form">
+                <input type="text" id="name" placeholder="Назва активу" required>
+
+                <select id="asset_type" required>
+                    <option value="Stock">Акція</option>
+                    <option value="Bond">Облігація</option>
+                    <option value="Crypto">Криптовалюта</option>
+                </select>
+
+                <input type="number" id="investment_amount" placeholder="Сума інвестиції" step="0.01" required>
+                <input type="number" id="current_value" placeholder="Поточна вартість" step="0.01" required>
+                <input type="number" id="expected_return" placeholder="Очікувана дохідність %" step="0.01" required>
+
+                <select id="risk_level" required>
+                    <option value="LOW">Низький ризик</option>
+                    <option value="MEDIUM">Середній ризик</option>
+                    <option value="HIGH">Високий ризик</option>
+                </select>
+
+                <div id="stock-fields" class="asset-fields">
+                    <input type="text" id="ticker" placeholder="Тікер акції, наприклад AAPL">
+                    <input type="number" id="dividend_yield" placeholder="Дивідендна дохідність %" step="0.01">
+                </div>
+
+                <div id="bond-fields" class="asset-fields hidden">
+                    <input type="number" id="coupon_rate" placeholder="Купонна ставка %" step="0.01">
+                    <input type="number" id="maturity_year" placeholder="Рік погашення" step="1">
+                </div>
+
+                <div id="crypto-fields" class="asset-fields hidden">
+                    <input type="text" id="symbol" placeholder="Символ криптовалюти, наприклад BTC">
+                    <input type="text" id="blockchain" placeholder="Блокчейн, наприклад Bitcoin">
+                </div>
+
+                <button type="submit">Зберегти актив</button>
+            </form>
+        </section>
+
+        <section class="card">
+            <div class="section-title">
+                <h2>Активи портфеля</h2>
+                <p>Список усіх активів, які збережені в базі даних. Натисніть на заголовок колонки для сортування.</p>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>№</th>
+                            <th class="sortable" data-sort="name">Назва</th>
+                            <th class="sortable" data-sort="asset_type">Тип</th>
+                            <th class="sortable" data-sort="investment_amount">Інвестовано</th>
+                            <th class="sortable" data-sort="current_value">Поточна вартість</th>
+                            <th class="sortable" data-sort="expected_return">Очікувана дохідність</th>
+                            <th class="sortable" data-sort="risk_level">Ризик</th>
+                            <th>Додаткова інформація</th>
+                            <th>Дії</th>
+                        </tr>
+                    </thead>
+                    <tbody id="investment-list"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Аналіз портфеля</h2>
+            <p>Розрахунок загальної суми інвестицій, поточної вартості, прибутку та структури портфеля.</p>
+
+            <button id="analyze-button">Проаналізувати</button>
+
+            <div id="analysis-result"></div>
+        </section>
+
+        <section class="card report-card">
+            <h2>Звіт</h2>
+            <p>Формування звіту за поточним станом інвестиційного портфеля.</p>
+
+            <div class="button-row no-print">
+                <button id="report-button">Сформувати звіт</button>
+                <button type="button" onclick="window.print()">Роздрукувати звіт</button>
+            </div>
+
+            <div id="report-result" class="report-result">
+                <p class="empty-report-message">
+                    Натисніть “Сформувати звіт”, щоб переглянути звіт інвестиційного портфеля.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

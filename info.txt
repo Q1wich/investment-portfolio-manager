@@ -1,0 +1,5 @@
+cd backend
+py -m uvicorn main:app --reload
+
+cd frontend
+npm.cmd run dev

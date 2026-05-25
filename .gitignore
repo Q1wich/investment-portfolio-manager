@@ -1,0 +1,23 @@
+# Node
+frontend/node_modules/
+node_modules/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Database files
+database/portfolio.db
+
+# C++ build files
+cpp/*.exe
+cpp/*.o
+
+# VS Code
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
